@@ -1,0 +1,84 @@
+/* Shared Liquid Glass finish. Readable surfaces first; blur only on floating UI. */
+body {
+ --glass-face:linear-gradient(135deg,#ffffffeb 0%,#ffffffa8 45%,#e5eff6c9 100%);
+ --glass-edge:#ffffffea; --glass-shadow:0 12px 34px #233e5910,inset 0 1px 0 #fff,inset 0 -1px 0 #52719014;
+ --glass-control:linear-gradient(120deg,#fffffff2,#ffffffb3 45%,#e4edf6db);
+ --glass-muted:#536373;
+ --bg:#edf2f6; --surface:#f8fbff; --ink:#14283b; --muted:#536373; --line:#a9bccc80;
+ background:radial-gradient(ellipse at 5% 0%,#b6d8ef60,transparent 30%),radial-gradient(ellipse at 95% 30%,#cdc7ed40,transparent 38%),var(--bg);
+}
+body[data-theme=dark] {
+ --glass-face:linear-gradient(135deg,#30465be8,#182a3ded 48%,#20354be8);
+ --glass-edge:#bdd8ef36; --glass-shadow:0 14px 38px #020b1829,inset 0 1px 0 #ffffff24,inset 0 -1px 0 #00000038;
+ --glass-control:linear-gradient(120deg,#38516bea,#20364bf2 50%,#29425bed);
+ --glass-muted:#b9c8d9;
+ --bg:#0b1523; --surface:#182b40; --ink:#f1f6fc; --muted:#b9c8d9; --line:#9dbbd13b;
+ background:radial-gradient(ellipse at 5% 0%,#21476b66,transparent 32%),radial-gradient(ellipse at 95% 30%,#42385b40,transparent 38%),var(--bg);
+}
+/* Single-layer cards keep long pages inexpensive to scroll. */
+:is(.feature-card,.theme-tile,.download-card,.comparison-grid figure,.release-meta,.download-details article,.guide-steps li,.privacy-grid article,.share-card,.update-entry,.site-results li,.support-result,.help-list details,.remote-strip,.download-review-note,.assistant-features article,.release-grid article,.theme-gallery .theme-tile) {
+ background:var(--glass-face); border:1px solid var(--glass-edge); box-shadow:var(--glass-shadow);
+}
+:is(.feature-card,.download-card,.privacy-grid article,.guide-steps li,.update-entry) { border-radius:28px; }
+.intelligence { --glass-face:linear-gradient(135deg,#30465bd9,#182a3deb 55%,#20354bd9); --glass-edge:#bdd8ef36; --glass-shadow:0 12px 34px #0002,inset 0 1px 0 #ffffff24; }
+.app-story:nth-child(even) { background:linear-gradient(120deg,#a6c8e110,#c9bae514); }
+.platforms article { border:1px solid var(--glass-edge); border-radius:26px; background:var(--glass-face); box-shadow:var(--glass-shadow); }
+:is(.screen,.framed,.ai-window) { background:var(--glass-face); border-color:var(--glass-edge); box-shadow:var(--glass-shadow),0 24px 65px #142d4317; }
+.topbar { background:var(--glass-face); border-bottom:1px solid var(--glass-edge); box-shadow:0 4px 28px #1023380d,inset 0 1px 0 #ffffff30; }
+:is(.button,.theme,.motion-toggle,select,.mode-picker button,.guide-picker button,.updates-filters button,.demo-prompts button,.miri-demo-trigger,.share-card button,.choice-options label) {
+ background:var(--glass-control); border:1px solid var(--glass-edge); box-shadow:inset 0 1px 0 #ffffff65,inset 0 -1px 0 #263d5012,0 5px 16px #16324c10; color:var(--ink);
+}
+.button.dark,.mode-picker button[aria-pressed=true],.guide-picker button[aria-pressed=true],.updates-filters button[aria-pressed=true] {
+ color:#fff; background:linear-gradient(135deg,#496a84,#203e58 52%,#182c43); border-color:#95b9d470; box-shadow:inset 0 1px 0 #ffffff55,0 8px 24px #15395825;
+}
+body[data-theme=dark] :is(.button.dark,.mode-picker button[aria-pressed=true],.guide-picker button[aria-pressed=true],.updates-filters button[aria-pressed=true]) {
+ color:#10263d; background:linear-gradient(135deg,#f1faff,#c1dded 52%,#d2d8f1); border-color:#ffffffbf;
+}
+select option { background:var(--surface); color:var(--ink); }
+:is(.support-search input,.report-form input:not([type=radio]),.report-form select,.report-form textarea,#share-link,.checksum-value,#app-search) {
+ background:var(--glass-control); border:1px solid var(--line); box-shadow:inset 0 2px 6px #14283b09,0 1px 0 #ffffff40; border-radius:16px; color:var(--ink);
+}
+:is(input,textarea)::placeholder { color:var(--glass-muted); opacity:1; }
+:is(input,textarea,select):focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+:is(.miri-demo-panel,.float-label,.story-progress,dialog,#vmware-dialog) { background:var(--glass-face); border:1px solid var(--glass-edge); box-shadow:var(--glass-shadow),0 28px 80px #04142630; }
+.demo-message { border:1px solid var(--line); background:color-mix(in srgb,var(--surface) 85%,transparent); }
+.demo-message.user { background:color-mix(in srgb,var(--gold) 12%,var(--surface)); }
+.experience-nav a { padding:8px 14px; background:var(--glass-control); border:1px solid var(--glass-edge); border-radius:999px; text-decoration:none; box-shadow:inset 0 1px 0 #ffffff38; }
+.app-link { border:1px solid var(--glass-edge); background:var(--glass-face); box-shadow:var(--glass-shadow); }
+.app-link img,.story-top img { border-radius:20%; background:linear-gradient(140deg,#ffffff45,#c8dcf014); box-shadow:inset 0 1px 0 #ffffff70,0 6px 14px #12304716; }
+:is(.mode-preview-window,.preview-dock,.mode-preview-top>span) { background:linear-gradient(130deg,#ffffffe0,#eaf5ffb8); border:1px solid #ffffffd9; box-shadow:inset 0 1px 0 #fff,0 12px 30px #1c34541a; }
+.preview-app-glyph { background:linear-gradient(140deg,#fffffff0,#c3d8f0a8); box-shadow:inset 0 2px 0 #ffffffdd,0 5px 12px #18375320; }
+.film-stage { border:1px solid #d1e8ff66; box-shadow:inset 0 1px 0 #ffffff85,0 30px 80px #0005,0 0 0 7px #d9eeff09; }
+.film-stage-bar,.film-stage-footer { background:linear-gradient(115deg,#4a647a85,#253c54cc 50%,#304a65aa); border-color:#c5e3ff33; }
+.film-play-ring { background:linear-gradient(145deg,#fff9e9,#e8d1a4 65%,#c8b683); border:1px solid #fff9; box-shadow:inset 0 2px 0 #ffffffe0,0 0 0 9px #ffffff18,0 15px 40px #0004; }
+dialog::backdrop { background:#0615259e; backdrop-filter:blur(7px); }
+@supports (backdrop-filter:blur(20px)) {
+ .topbar { background:color-mix(in srgb,var(--surface) 83%,transparent); backdrop-filter:blur(24px) saturate(145%); -webkit-backdrop-filter:blur(24px) saturate(145%); }
+ :is(.miri-demo-panel,.float-label,.story-progress) { background:color-mix(in srgb,var(--surface) 87%,transparent); backdrop-filter:blur(20px) saturate(140%); -webkit-backdrop-filter:blur(20px) saturate(140%); }
+ .preview-dock { backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+}
+@media(hover:hover) and (pointer:fine) {
+ :is(.button,.miri-demo-trigger,.demo-prompts button,.mode-picker button,.guide-picker button,.share-card button):hover { border-color:var(--gold); box-shadow:inset 0 1px 0 #ffffff80,0 12px 28px #19375025; }
+ .button:not(.dark):hover { background:var(--glass-control); }
+}
+@media(max-width:760px) {
+ .topbar { backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+ :is(.feature-card,.download-card,.privacy-grid article,.guide-steps li,.update-entry) { border-radius:22px; }
+ .experience-nav { gap:10px; }
+ .experience-nav a { font-size:.875rem; }
+}
+body,body[data-theme=dark] {
+ --download-glass:var(--glass-control); --download-edge:var(--glass-edge); --download-text:var(--ink); --download-solid:var(--surface);
+}
+.button:is(.os-download,.vmware-download,.remote-download,.app-download),.assistant-features article { backdrop-filter:none; -webkit-backdrop-filter:none; }
+body[data-theme=dark] .assistant-features article { background:var(--glass-face); border-color:var(--glass-edge); }
+@media(prefers-reduced-transparency:reduce) {
+ body,body[data-theme=dark],.intelligence { --glass-face:var(--surface); --glass-control:var(--surface); }
+ .intelligence { --surface:#182b40; }
+ :is(.topbar,.miri-demo-panel,.float-label,.story-progress,dialog,.preview-dock) { background:var(--surface); backdrop-filter:none; -webkit-backdrop-filter:none; }
+ .preview-dock { background:#eef5ff; }
+ dialog::backdrop { backdrop-filter:none; }
+}
+@media(forced-colors:active) {
+ :is(.button,.app-link,.feature-card,.download-card,.topbar,.miri-demo-panel,.film-stage) { border:1px solid CanvasText; box-shadow:none; }
+}
